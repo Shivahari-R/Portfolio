@@ -1,0 +1,256 @@
+.techstack-new {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 80px 0;
+}
+
+
+/* Content */
+.techstack-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.techstack-title-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  position: relative;
+  margin-bottom: 50px;
+}
+
+.techstack-title-wrap h2 {
+  font-size: 42px;
+  text-align: center;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: -0.5px;
+  margin-bottom: 0;
+  background: linear-gradient(180deg, #ffffff 0%, #ffd700 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.jerry-tech-img {
+  height: 98px;
+  width: auto;
+  object-fit: contain;
+  margin-left: 2px;
+  margin-bottom: 6px;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.6));
+  pointer-events: none;
+  user-select: none;
+  transform-origin: bottom left;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.techstack-title-wrap:hover .jerry-tech-img {
+  transform: scale(1.08) rotate(-2deg);
+}
+
+/* Pyramid Container */
+.techstack-pyramid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Each Row */
+.techstack-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Tech Item */
+.techstack-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 55px;
+  height: 68px;
+  padding: 8px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(255, 215, 0, 0.18);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.3);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.techstack-item:hover {
+  transform: translateY(-6px) scale(1.1);
+  background: rgba(255, 215, 0, 0.15);
+  border-color: var(--accentColor);
+  box-shadow: 0 8px 30px rgba(255, 215, 0, 0.35);
+}
+
+.techstack-item img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  filter: grayscale(100%) contrast(1.2) brightness(1.5);
+  opacity: 0.85;
+  transition: filter 0.3s ease, opacity 0.3s ease;
+}
+
+.techstack-item:hover img {
+  filter: none;
+  opacity: 1;
+}
+
+.techstack-item span {
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 5px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 50px;
+}
+
+.techstack-item:hover span {
+  color: #fff;
+}
+
+/* Responsive */
+@media screen and (max-width: 1200px) {
+  .techstack-content {
+    max-width: 900px;
+  }
+  
+  .techstack-item {
+    width: 50px;
+    height: 62px;
+  }
+  
+  .techstack-item img {
+    width: 26px;
+    height: 26px;
+  }
+  
+  .techstack-item span {
+    font-size: 8px;
+  }
+}
+
+@media screen and (max-width: 900px) {
+  .techstack-title-wrap {
+    margin-bottom: 35px;
+  }
+
+  .techstack-title-wrap h2 {
+    font-size: 34px;
+  }
+
+  .jerry-tech-img {
+    height: 75px;
+    margin-left: 0px;
+    margin-bottom: 4px;
+  }
+  
+  .techstack-pyramid {
+    gap: 8px;
+  }
+  
+  .techstack-row {
+    gap: 8px;
+  }
+  
+  .techstack-item {
+    width: 45px;
+    height: 56px;
+    padding: 6px;
+  }
+  
+  .techstack-item img {
+    width: 22px;
+    height: 22px;
+  }
+  
+  .techstack-item span {
+    font-size: 7px;
+    max-width: 42px;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .techstack-new {
+    min-height: auto;
+    padding: 30px 0;
+    margin-top: 30px;
+    clear: both;
+  }
+
+  .techstack-title-wrap h2 {
+    font-size: clamp(20px, 5.5vw, 26px);
+  }
+
+  .jerry-tech-img {
+    height: 40px;
+    margin-left: 0px;
+    margin-bottom: 2px;
+  }
+  
+  .techstack-pyramid {
+    gap: 6px;
+    width: 100%;
+  }
+  
+  .techstack-row {
+    gap: 6px;
+    max-width: 100%;
+  }
+  
+  .techstack-item {
+    width: 42px;
+    height: 52px;
+    padding: 4px;
+    border-radius: 8px;
+  }
+  
+  .techstack-item img {
+    width: 20px;
+    height: 20px;
+  }
+  
+  .techstack-item span {
+    font-size: 7px;
+    max-width: 38px;
+    margin-top: 3px;
+  }
+}
+
+@media screen and (max-width: 380px) {
+  .techstack-item {
+    width: 38px;
+    height: 48px;
+    padding: 4px;
+  }
+  .techstack-item img {
+    width: 18px;
+    height: 18px;
+  }
+  .techstack-item span {
+    font-size: 6px;
+    max-width: 34px;
+  }
+}

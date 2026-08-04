@@ -1,0 +1,62 @@
+.multilingual-loader-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #080c14;
+  z-index: 99999999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1);
+  overflow: hidden;
+  user-select: none;
+}
+
+.loader-slide-up {
+  transform: translateY(-100%);
+}
+
+.loader-center-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.greeting-text {
+  font-size: 52px;
+  font-weight: 500;
+  color: #f8fafc;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  animation: greetingFade 0.24s ease-out forwards;
+  letter-spacing: -0.5px;
+}
+
+.greeting-bullet {
+  color: var(--accentColor, #ffd700);
+  font-size: 42px;
+}
+
+@keyframes greetingFade {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media only screen and (max-width: 768px) {
+  .greeting-text {
+    font-size: 36px;
+    gap: 12px;
+  }
+  .greeting-bullet {
+    font-size: 30px;
+  }
+}

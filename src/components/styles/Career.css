@@ -1,0 +1,282 @@
+.career-section {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 80px 0 100px 0;
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  clear: both;
+}
+
+/* Faint Watermark Text in Background */
+.career-watermark {
+  position: absolute;
+  top: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 160px;
+  font-weight: 900;
+  letter-spacing: 12px;
+  color: rgba(255, 255, 255, 0.025);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  text-transform: uppercase;
+}
+
+.career-container {
+  position: relative;
+  z-index: 2;
+  width: var(--cWidth, 90%);
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.career-heading {
+  font-size: 42px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 70px;
+  letter-spacing: -0.5px;
+}
+
+.career-heading span {
+  background: linear-gradient(180deg, #ffffff 0%, #ffd700 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Stagger Grid Container */
+.stagger-cards-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+  width: 100%;
+  position: relative;
+  padding-bottom: 40px;
+}
+
+/* Individual Stagger Card Container */
+.stagger-card {
+  width: 100%;
+  display: flex;
+  opacity: 0;
+  transform: translateY(70px) scale(0.94);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+/* Alignment Variations */
+.stagger-card.align-left {
+  justify-content: flex-start;
+}
+
+.stagger-card.align-right {
+  justify-content: flex-end;
+}
+
+.stagger-card.align-center-left {
+  justify-content: flex-start;
+  padding-left: 8%;
+}
+
+.stagger-card.align-center-right {
+  justify-content: flex-end;
+  padding-right: 8%;
+}
+
+/* When Scrolled Into View */
+.stagger-card.in-view {
+  opacity: 1;
+  transform: translateY(0) var(--tilt) scale(1);
+}
+
+/* Card Content Box */
+.stagger-card-inner {
+  width: 440px;
+  max-width: 100%;
+  padding: 32px;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px) saturate(190%);
+  -webkit-backdrop-filter: blur(20px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 24px;
+  box-shadow: inset 1px 1px 2px 0px rgba(255, 255, 255, 0.4),
+              inset -1px -1px 3px 0px rgba(0, 0, 0, 0.4),
+              0 20px 50px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.4s ease,
+              box-shadow 0.4s ease,
+              background 0.4s ease;
+  user-select: none;
+}
+
+/* Hover Effect: Straighten, Lift & Glow */
+.stagger-card.in-view:hover .stagger-card-inner {
+  transform: translateY(-8px) scale(1.03) rotate(0deg);
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow: inset 1px 1px 3px 0px rgba(255, 255, 255, 0.6),
+              inset -1px -1px 3px 0px rgba(0, 0, 0, 0.3),
+              0 25px 60px rgba(0, 0, 0, 0.85),
+              0 0 30px rgba(255, 255, 255, 0.2);
+}
+
+/* Top Header inside Card */
+.card-top-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-period {
+  font-family: "Edu VIC WA NT Hand Precursive", cursive, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: #94a3b8;
+  letter-spacing: 1px;
+}
+
+.card-index-badge {
+  font-family: "Edu VIC WA NT Hand Precursive", cursive, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #ff5533;
+  letter-spacing: 1px;
+}
+
+/* Card Title */
+.card-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #f8fafc;
+  margin: 0;
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+}
+
+/* Card Description in Uppercase / High Tech style */
+.card-desc {
+  font-family: "Edu VIC WA NT Hand Precursive", cursive, sans-serif;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #cbd5e1;
+  text-transform: uppercase;
+  margin: 0;
+  letter-spacing: 0.2px;
+}
+
+/* Tech Pills Row */
+.card-tech-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.card-tech-pill {
+  font-size: 11px;
+  color: var(--accentColor, #ffd700);
+  background: rgba(255, 215, 0, 0.08);
+  border: 1px solid rgba(255, 215, 0, 0.2);
+  padding: 4px 10px;
+  border-radius: 8px;
+  letter-spacing: 0.3px;
+}
+
+/* Responsive Breakpoints */
+@media only screen and (max-width: 900px) {
+  .career-section {
+    padding: 40px 0 80px 0;
+    margin-bottom: 40px;
+    z-index: 1;
+    clear: both;
+  }
+  .career-watermark {
+    font-size: clamp(28px, 8vw, 55px);
+    letter-spacing: 3px;
+  }
+  .career-heading {
+    font-size: clamp(24px, 6vw, 32px);
+    margin-bottom: 30px;
+  }
+  .stagger-cards-grid {
+    gap: 20px;
+    padding-bottom: 20px;
+  }
+  .stagger-card {
+    opacity: 1 !important;
+    transform: none !important;
+    will-change: auto;
+  }
+  .stagger-card.align-center-left,
+  .stagger-card.align-center-right,
+  .stagger-card.align-left,
+  .stagger-card.align-right {
+    padding-left: 0;
+    padding-right: 0;
+    justify-content: center !important;
+  }
+  .stagger-card.in-view {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .stagger-card-inner {
+    width: 100%;
+    padding: 20px;
+    border-radius: 16px;
+    gap: 12px;
+  }
+  .card-title {
+    font-size: 18px;
+  }
+  .card-desc {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+  .card-period {
+    font-size: 11px;
+  }
+  .card-index-badge {
+    font-size: 13px;
+  }
+  .card-tech-pill {
+    font-size: 10px;
+    padding: 3px 8px;
+  }
+}
+
+@media only screen and (max-width: 600px) {
+  .career-section {
+    padding: 30px 0 50px 0;
+    margin-bottom: 0;
+  }
+  .career-watermark {
+    font-size: clamp(24px, 7vw, 42px);
+  }
+  .stagger-card-inner {
+    padding: 16px 14px;
+    gap: 10px;
+  }
+  .card-title {
+    font-size: 16px;
+  }
+  .card-desc {
+    font-size: 11px;
+  }
+  .card-top-header {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+}

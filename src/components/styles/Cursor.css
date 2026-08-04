@@ -1,0 +1,78 @@
+/* Hide default cursor on desktop */
+@media (pointer: fine) {
+  html,
+  body,
+  a,
+  button,
+  input,
+  select,
+  textarea {
+    cursor: none !important;
+  }
+}
+
+.custom-cursor-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 2147483647 !important;
+}
+
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  background-color: #e6c3ff;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 2147483647 !important;
+  box-shadow: 0 0 10px #e6c3ff, 0 0 20px #c084fc;
+  transition: opacity 0.2s ease, transform 0.05s ease;
+  will-change: transform;
+}
+
+.cursor-dot.dot-hover {
+  background-color: #ffffff;
+  box-shadow: 0 0 15px #ffffff, 0 0 25px #c084fc;
+  transform: translate(-50%, -50%) scale(1.5);
+}
+
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid rgba(216, 180, 254, 0.75);
+  background: rgba(230, 195, 255, 0.06);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 2147483647 !important;
+  box-shadow: 0 0 18px rgba(216, 180, 254, 0.3), inset 0 0 10px rgba(216, 180, 254, 0.15);
+  transition: opacity 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+  will-change: transform;
+}
+
+.cursor-ring.cursor-hover {
+  border-color: rgba(230, 195, 255, 0.95);
+  background: rgba(216, 180, 254, 0.16);
+  box-shadow: 0 0 30px rgba(192, 132, 252, 0.5), inset 0 0 15px rgba(216, 180, 254, 0.25);
+}
+
+.cursor-ring.cursor-active {
+  border-color: #ffffff;
+  box-shadow: 0 0 40px rgba(230, 195, 255, 0.8);
+}
+
+@media (pointer: coarse) {
+  .custom-cursor-wrapper {
+    display: none !important;
+  }
+}
